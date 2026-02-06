@@ -1,8 +1,60 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const CODE_PHRASES = [
+  "const developer = 'Abdulrahman Al-Asbahi';",
+  "const role = 'Full-Stack Developer';",
+  "const passion = 'Building Digital Solutions';",
+];
+
+const TYPING_SPEED = 60;
+const DELETING_SPEED = 35;
+const PAUSE_AFTER_TYPING = 2000;
+const PAUSE_AFTER_DELETING = 400;
+
+function useTypingAnimation(phrases: string[]) {
+  const [displayText, setDisplayText] = useState("");
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = phrases[phraseIndex];
+    let delay: number;
+
+    if (!isDeleting) {
+      delay = displayText.length < currentPhrase.length ? TYPING_SPEED : PAUSE_AFTER_TYPING;
+    } else {
+      delay = displayText.length > 0 ? DELETING_SPEED : PAUSE_AFTER_DELETING;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentPhrase.length) {
+          setDisplayText(currentPhrase.slice(0, displayText.length + 1));
+        } else {
+          setIsDeleting(true);
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(currentPhrase.slice(0, displayText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        }
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [displayText, phraseIndex, isDeleting, phrases]);
+
+  return displayText;
+}
+
 export default function HeroSection() {
+  const typedText = useTypingAnimation(CODE_PHRASES);
+
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -57,10 +109,38 @@ export default function HeroSection() {
           <span className="text-primary">عبد الرحمن</span>
         </motion.h1>
 
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.55 }}
+          className="mb-6"
+        >
+          <div
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[#00ff88]/20 bg-[#00ff88]/5"
+            dir="ltr"
+            data-testid="text-code-snippet"
+          >
+            <span className="text-[#00ff88]/60 select-none" aria-hidden="true">
+              &gt;
+            </span>
+            <span
+              className="font-mono text-sm sm:text-base tracking-wide"
+              style={{ color: "#00ff88" }}
+            >
+              {typedText}
+            </span>
+            <span
+              className="inline-block w-[2px] h-5 animate-cursor-blink"
+              style={{ backgroundColor: "#00ff88" }}
+              aria-hidden="true"
+            />
+          </div>
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
+          transition={{ duration: 0.7, delay: 0.7 }}
           className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-4 leading-relaxed"
           data-testid="text-hero-subtitle"
         >
@@ -70,10 +150,14 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.9 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
-          <Button onClick={scrollToProjects} data-testid="button-view-projects">
+          <Button
+            onClick={scrollToProjects}
+            className="animate-soft-pulse"
+            data-testid="button-view-projects"
+          >
             استعراض أعمالي
           </Button>
           <Button variant="outline" onClick={scrollToContact} data-testid="button-contact-hero">
@@ -84,7 +168,7 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 1 }}
+          transition={{ duration: 0.7, delay: 1.1 }}
           className="flex items-center justify-center gap-4"
         >
           <a
@@ -118,7 +202,7 @@ export default function HeroSection() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
+        transition={{ duration: 1, delay: 1.3 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
