@@ -37,7 +37,7 @@ export default function ProjectsSection() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[0, 1, 2, 3].map((i) => (
-              <Card key={i} className="overflow-visible p-0">
+              <Card key={i} className="overflow-visible p-0 glass">
                 <Skeleton className="h-48 w-full rounded-t-md rounded-b-none" />
                 <div className="p-6 space-y-3">
                   <Skeleton className="h-6 w-3/4" />
@@ -61,14 +61,14 @@ export default function ProjectsSection() {
                 transition={{ duration: 0.5, delay: 0.15 * index }}
               >
                 <Card
-                  className="overflow-visible group hover-elevate"
+                  className="overflow-visible group glass hover-elevate"
                   data-testid={`card-project-${project.id}`}
                 >
                   <div className="relative overflow-hidden rounded-t-md">
                     <img
                       src={project.image}
                       alt={project.titleAr}
-                      className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-48 object-cover"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

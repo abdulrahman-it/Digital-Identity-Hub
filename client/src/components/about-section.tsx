@@ -58,7 +58,7 @@ export default function AboutSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
             >
-              <Card className="p-6 h-full text-center hover-elevate" data-testid={`card-highlight-${index}`}>
+              <Card className="p-6 h-full text-center glass hover-elevate" data-testid={`card-highlight-${index}`}>
                 <div className="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary/10 text-primary mb-4">
                   <item.icon className="w-6 h-6" />
                 </div>
@@ -77,7 +77,7 @@ export default function AboutSection() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="mt-16"
         >
-          <Card className="p-6 sm:p-8" data-testid="card-about-detail">
+          <Card className="p-6 sm:p-8 glass" data-testid="card-about-detail">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-1" data-testid="text-stat-years">+3</div>

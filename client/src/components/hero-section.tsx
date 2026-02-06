@@ -9,10 +9,10 @@ const CODE_PHRASES = [
   "const passion = 'Building Digital Solutions';",
 ];
 
-const TYPING_SPEED = 60;
-const DELETING_SPEED = 35;
-const PAUSE_AFTER_TYPING = 2000;
-const PAUSE_AFTER_DELETING = 400;
+const TYPING_SPEED = 40;
+const DELETING_SPEED = 20;
+const PAUSE_AFTER_TYPING = 1500;
+const PAUSE_AFTER_DELETING = 300;
 
 function useTypingAnimation(phrases: string[]) {
   const [displayText, setDisplayText] = useState("");
@@ -70,8 +70,9 @@ export default function HeroSection() {
     >
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-chart-2/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/8 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-chart-2/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-[100px]" />
       </div>
 
       <div className="absolute inset-0 opacity-[0.03]">
@@ -79,7 +80,7 @@ export default function HeroSection() {
           className="w-full h-full"
           style={{
             backgroundImage:
-              "linear-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / 0.1) 1px, transparent 1px)",
+              "linear-gradient(rgba(120, 160, 255, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 160, 255, 0.15) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
@@ -92,7 +93,7 @@ export default function HeroSection() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mb-6"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium" data-testid="badge-status">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border text-primary text-sm font-medium" data-testid="badge-status">
             <Terminal className="w-4 h-4" />
             <span>Full-Stack Developer</span>
           </div>
@@ -116,7 +117,7 @@ export default function HeroSection() {
           className="mb-6"
         >
           <div
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[#00ff88]/20 bg-[#00ff88]/5"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-md glass border border-[#00ff88]/15"
             dir="ltr"
             data-testid="text-code-snippet"
           >
@@ -124,7 +125,7 @@ export default function HeroSection() {
               &gt;
             </span>
             <span
-              className="font-mono text-sm sm:text-base tracking-wide"
+              className="font-mono text-sm sm:text-base tracking-wide min-h-[1.5rem]"
               style={{ color: "#00ff88" }}
             >
               {typedText}

@@ -62,8 +62,6 @@ export default function SkillsSection() {
 
   return (
     <section id="skills" className="py-24 sm:py-32 relative" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
-
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -86,7 +84,7 @@ export default function SkillsSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.15 * index }}
             >
-              <Card className="p-6 h-full hover-elevate" data-testid={`card-skill-${index}`}>
+              <Card className="p-6 h-full glass hover-elevate" data-testid={`card-skill-${index}`}>
                 <div className="flex items-center gap-3 mb-4">
                   <div className={`inline-flex items-center justify-center w-10 h-10 rounded-md ${category.bgColor}`}>
                     <category.icon className={`w-5 h-5 ${category.color}`} />

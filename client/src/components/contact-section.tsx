@@ -86,8 +86,6 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="py-24 sm:py-32 relative" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/[0.02] via-transparent to-transparent" />
-
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -112,7 +110,7 @@ export default function ContactSection() {
             className="lg:col-span-2 space-y-4"
           >
             {contactInfo.map((info, index) => (
-              <Card key={info.title} className="p-5 hover-elevate" data-testid={`card-contact-info-${index}`}>
+              <Card key={info.title} className="p-5 glass hover-elevate" data-testid={`card-contact-info-${index}`}>
                 <div className="flex items-center gap-4">
                   <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
                     <info.icon className="w-5 h-5 text-primary" />
@@ -135,7 +133,7 @@ export default function ContactSection() {
               </Card>
             ))}
 
-            <Card className="p-5" data-testid="card-availability">
+            <Card className="p-5 glass" data-testid="card-availability">
               <div className="flex items-center gap-3">
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
                 <span className="text-sm text-muted-foreground">
@@ -151,7 +149,7 @@ export default function ContactSection() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="lg:col-span-3"
           >
-            <Card className="p-6 sm:p-8" data-testid="card-contact-form">
+            <Card className="p-6 sm:p-8 glass" data-testid="card-contact-form">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}

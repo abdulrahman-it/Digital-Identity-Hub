@@ -186,11 +186,38 @@
 
 @keyframes soft-pulse {
   0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
-  50% { box-shadow: 0 0 0 6px hsl(var(--primary) / 0); }
+  50% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
 }
 
 .animate-soft-pulse {
   animation: soft-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(-45deg, #050510, #0a1628, #0d0d1a, #061224, #030318);
+  background-size: 400% 400%;
+  animation: gradient-shift 20s ease infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(120, 160, 255, 0.1);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-navbar {
+  background: rgba(5, 5, 16, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(120, 160, 255, 0.08);
 }
 
 /**
