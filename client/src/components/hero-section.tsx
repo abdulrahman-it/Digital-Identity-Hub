@@ -70,19 +70,6 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
-          className="inline-block px-4 py-2 rounded-md bg-card border border-card-border mb-10"
-        >
-          <code className="text-sm font-mono text-muted-foreground" data-testid="text-code-snippet">
-            <span className="text-chart-2">const</span>{" "}
-            <span className="text-chart-5">developer</span> ={" "}
-            <span className="text-chart-3">"عبد الرحمن الأصبحي"</span>;
-          </code>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.8 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
