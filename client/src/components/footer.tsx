@@ -34,7 +34,7 @@ export default function Footer() {
               <Linkedin className="w-4 h-4" />
             </a>
             <a
-              href="mailto:contact@abdulrahman.dev"
+              href="mailto:abdurhmanweb@gmail.com"
               className="p-2 rounded-md text-muted-foreground hover-elevate"
               data-testid="link-footer-email"
             >

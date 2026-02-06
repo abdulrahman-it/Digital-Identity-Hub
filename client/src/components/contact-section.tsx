@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Send, CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactMessageSchema, type InsertContactMessage } from "@shared/schema";
@@ -24,19 +24,19 @@ const contactInfo = [
   {
     icon: Mail,
     title: "البريد الإلكتروني",
-    value: "contact@abdulrahman.dev",
-    href: "mailto:contact@abdulrahman.dev",
+    value: "abdurhmanweb@gmail.com",
+    href: "mailto:abdurhmanweb@gmail.com",
+  },
+  {
+    icon: MessageCircle,
+    title: "واتساب",
+    value: "+967 776721262",
+    href: "https://wa.me/967776721262",
   },
   {
     icon: MapPin,
     title: "الموقع",
     value: "اليمن",
-    href: null,
-  },
-  {
-    icon: Phone,
-    title: "الهاتف",
-    value: "+967 XXX XXX XXX",
     href: null,
   },
 ];
@@ -120,7 +120,10 @@ export default function ContactSection() {
                     {info.href ? (
                       <a
                         href={info.href}
-                        className="text-sm font-medium text-foreground"
+                        target={info.href.startsWith("mailto:") ? undefined : "_blank"}
+                        rel={info.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                        className="text-sm font-medium text-foreground transition-colors duration-200"
+                        dir="ltr"
                         data-testid={`link-contact-${index}`}
                       >
                         {info.value}

@@ -191,7 +191,7 @@ export default function HeroSection() {
             <Linkedin className="w-5 h-5" />
           </a>
           <a
-            href="mailto:contact@abdulrahman.dev"
+            href="mailto:abdurhmanweb@gmail.com"
             className="p-2 rounded-md text-muted-foreground transition-colors duration-200 hover-elevate"
             data-testid="link-email"
           >
