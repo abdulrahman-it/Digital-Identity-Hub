@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Code2 } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { href: "#home", label: "الرئيسية" },
   { href: "#about", label: "من أنا" },
-  { href: "#skills", label: "المهارات" },
+  { href: "#services", label: "الخدمات" },
   { href: "#projects", label: "المشاريع" },
-  { href: "#contact", label: "تواصل معي" },
+  { href: "#contact", label: "تواصل" },
 ];
 
 export default function Navbar() {
@@ -20,7 +19,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = navLinks.map((l) => l.href.slice(1));
+      const sections = ["home", ...navLinks.map((l) => l.href.slice(1))];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el) {
@@ -46,41 +45,36 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8, delay: 0.1 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "glass-navbar border-b border-border/30"
+          ? "glass-navbar border-b border-border/20"
           : "bg-transparent"
       }`}
       data-testid="navbar"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8">
         <div className="flex items-center justify-between h-16">
-          <motion.a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollTo("#home");
-            }}
-            className="flex items-center gap-2 text-foreground"
-            whileTap={{ scale: 0.97 }}
+          <button
+            onClick={() => scrollTo("#home")}
+            className="text-foreground"
             data-testid="link-logo"
           >
-            <Code2 className="w-6 h-6 text-primary" />
-            <span className="font-bold text-lg tracking-tight">عبد الرحمن</span>
-          </motion.a>
+            <span className="text-sm font-semibold tracking-tight">عبد الرحمن</span>
+            <span className="text-primary text-lg leading-none mr-0.5">.</span>
+          </button>
 
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => scrollTo(link.href)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
+                className={`px-3 py-2 text-xs tracking-wide transition-colors duration-300 ${
                   activeSection === link.href.slice(1)
-                    ? "text-primary"
-                    : "text-muted-foreground"
+                    ? "text-foreground"
+                    : "text-muted-foreground/60"
                 }`}
                 data-testid={`link-nav-${link.href.slice(1)}`}
               >
@@ -96,7 +90,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(!mobileOpen)}
               data-testid="button-mobile-menu"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </Button>
           </div>
         </div>
@@ -108,17 +102,18 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-navbar border-b border-border/30"
+            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            className="md:hidden glass-navbar border-b border-border/20"
           >
-            <div className="px-4 py-3 space-y-1">
+            <div className="px-6 py-4 space-y-1">
               {navLinks.map((link) => (
                 <button
                   key={link.href}
                   onClick={() => scrollTo(link.href)}
-                  className={`block w-full text-right px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                  className={`block w-full text-right px-3 py-2.5 text-sm transition-colors duration-300 ${
                     activeSection === link.href.slice(1)
-                      ? "text-primary bg-primary/10"
-                      : "text-muted-foreground"
+                      ? "text-foreground"
+                      : "text-muted-foreground/60"
                   }`}
                   data-testid={`link-mobile-nav-${link.href.slice(1)}`}
                 >
