@@ -140,9 +140,9 @@ export default function HeroSection() {
           className="text-base sm:text-lg text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed"
           data-testid="text-hero-subtitle"
         >
-          أصمم وأطور واجهات ويب عصرية بدقة هندسية،
+          مصمم ومطور واجهات واعد، أبحث عن تحويل
           <br className="hidden sm:block" />
-          حيث يلتقي الكود النظيف بالتجربة البصرية المتقنة.
+          التحديات البرمجية إلى حلول بصرية مذهلة.
         </motion.p>
 
         <motion.div

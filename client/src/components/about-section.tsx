@@ -10,10 +10,10 @@ const fadeUp = {
   }),
 };
 
-const stats = [
-  { value: "+3", label: "سنوات خبرة" },
-  { value: "+20", label: "مشروع منجز" },
-  { value: "+15", label: "عميل سعيد" },
+const values = [
+  { label: "شغف بالتميز" },
+  { label: "دقة في التنفيذ" },
+  { label: "أفضل تجربة مستخدم" },
 ];
 
 export default function AboutSection() {
@@ -56,13 +56,13 @@ export default function AboutSection() {
           className="space-y-5 mb-16"
         >
           <p className="text-muted-foreground leading-[1.8] text-base" data-testid="text-about-description">
-            أنا عبد الرحمن الأصبحي، مطور واجهات أمامية متخصص في بناء تجارب ويب استثنائية.
-            أؤمن بأن التصميم الجيد يكمن في التفاصيل الدقيقة — المسافات المحسوبة بعناية،
-            المحاذاة المثالية، والانتقالات السلسة التي تجعل كل تفاعل يبدو طبيعياً.
+            أنا عبد الرحمن الأصبحي، مصمم ومطور واجهات أمامية واعد، أسعى لتحويل التحديات البرمجية
+            إلى حلول بصرية مذهلة. أؤمن بأن التصميم الجيد يكمن في التفاصيل الدقيقة — المسافات
+            المحسوبة بعناية، المحاذاة المثالية، والانتقالات السلسة التي تجعل كل تفاعل يبدو طبيعياً.
           </p>
           <p className="text-muted-foreground leading-[1.8] text-base">
-            أركز على كتابة كود نظيف ومنظم يعكس الاهتمام نفسه الذي أضعه في التصميم البصري.
-            كل مشروع هو فرصة لتقديم تجربة مستخدم مدروسة تجمع بين الأداء العالي والجمال البصري.
+            أركز على كتابة كود نظيف ومنظم، وأطمح لتقديم تجارب مستخدم مدروسة
+            تجمع بين الأداء العالي والجمال البصري في كل مشروع أعمل عليه.
           </p>
         </motion.div>
 
@@ -72,15 +72,15 @@ export default function AboutSection() {
           animate={isInView ? "visible" : "hidden"}
           variants={fadeUp}
         >
-          <div className="flex items-center gap-12 sm:gap-16">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl sm:text-3xl font-bold text-foreground mb-1" data-testid={`text-stat-${stat.value}`}>
-                  {stat.value}
-                </div>
-                <div className="text-xs text-muted-foreground tracking-wide">
-                  {stat.label}
-                </div>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            {values.map((item, index) => (
+              <div key={item.label} className="flex items-center gap-4 sm:gap-6">
+                <span className="text-sm text-foreground font-medium" data-testid={`text-value-${index}`}>
+                  {item.label}
+                </span>
+                {index < values.length - 1 && (
+                  <span className="text-border/60">·</span>
+                )}
               </div>
             ))}
           </div>

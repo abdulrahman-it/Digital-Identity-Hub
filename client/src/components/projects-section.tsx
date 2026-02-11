@@ -1,10 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
-import type { Project } from "@shared/schema";
+import { Code2, Layers, Zap, Palette, Monitor, Globe } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -15,17 +12,22 @@ const fadeUp = {
   }),
 };
 
+const skills = [
+  { name: "React", icon: Code2 },
+  { name: "TypeScript", icon: Layers },
+  { name: "Tailwind CSS", icon: Palette },
+  { name: "Next.js", icon: Globe },
+  { name: "Figma", icon: Monitor },
+  { name: "Framer Motion", icon: Zap },
+];
+
 export default function ProjectsSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-  const { data: projects, isLoading } = useQuery<Project[]>({
-    queryKey: ["/api/projects"],
-  });
-
   return (
     <section id="projects" className="py-28 sm:py-36 relative" ref={ref}>
-      <div className="max-w-4xl mx-auto px-6 sm:px-8">
+      <div className="max-w-3xl mx-auto px-6 sm:px-8">
         <motion.div
           custom={0}
           initial="hidden"
@@ -43,96 +45,67 @@ export default function ProjectsSection() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           variants={fadeUp}
-          className="text-2xl sm:text-3xl font-bold mb-16 leading-tight tracking-tight"
+          className="text-2xl sm:text-3xl font-bold mb-6 leading-tight tracking-tight"
           data-testid="text-projects-title"
         >
-          أعمال مختارة
-          <br />
-          <span className="text-muted-foreground font-normal">تعكس الاهتمام بالتفاصيل.</span>
+          معرض الأعمال
         </motion.h2>
 
-        {isLoading ? (
-          <div className="space-y-12">
-            {[0, 1].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="h-56 sm:h-72 bg-card rounded-md mb-6" />
-                <div className="h-5 bg-card rounded w-1/3 mb-3" />
-                <div className="h-4 bg-card rounded w-2/3" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="space-y-20">
-            {projects?.map((project, index) => (
+        <motion.p
+          custom={0.2}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={fadeUp}
+          className="text-muted-foreground text-base leading-relaxed mb-16 max-w-lg"
+          data-testid="text-projects-description"
+        >
+          قريباً.. مشاريع جديدة قيد التنفيذ.
+          <br />
+          في الوقت الحالي، إليك المهارات التقنية التي أتقنها وأعمل بها يومياً.
+        </motion.p>
+
+        <motion.div
+          custom={0.3}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={fadeUp}
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {skills.map((skill, index) => (
               <motion.div
-                key={project.id}
-                custom={0.15 + index * 0.1}
+                key={skill.name}
+                custom={0.3 + index * 0.05}
                 initial="hidden"
                 animate={isInView ? "visible" : "hidden"}
                 variants={fadeUp}
-                data-testid={`card-project-${project.id}`}
               >
-                <div className="group">
-                  <div className="relative overflow-hidden rounded-md mb-6 bg-card">
-                    <img
-                      src={project.image}
-                      alt={project.titleAr}
-                      className="w-full h-56 sm:h-72 object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold mb-2" data-testid={`text-project-title-${project.id}`}>
-                        {project.titleAr}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-lg" data-testid={`text-project-desc-${project.id}`}>
-                        {project.descriptionAr}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <Badge key={tag} variant="secondary" className="text-xs font-mono">
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      {project.link && (
-                        <Button size="sm" variant="outline" asChild>
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid={`link-project-live-${project.id}`}
-                          >
-                            <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-                            معاينة
-                          </a>
-                        </Button>
-                      )}
-                      {project.github && (
-                        <Button size="sm" variant="ghost" asChild>
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid={`link-project-github-${project.id}`}
-                          >
-                            <Github className="w-3.5 h-3.5 ml-1.5" />
-                            الكود
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
+                <div
+                  className="flex items-center gap-3 py-4 px-4 rounded-md border border-border/30 hover-elevate"
+                  data-testid={`card-skill-${index}`}
+                >
+                  <skill.icon className="w-4 h-4 text-primary/60 flex-shrink-0" />
+                  <span className="text-sm font-medium">{skill.name}</span>
                 </div>
               </motion.div>
             ))}
           </div>
-        )}
+        </motion.div>
+
+        <motion.div
+          custom={0.6}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={fadeUp}
+          className="mt-12"
+        >
+          <div className="flex flex-wrap gap-2">
+            {["HTML5", "CSS3", "JavaScript", "Git", "Responsive Design", "UI/UX"].map((tag) => (
+              <Badge key={tag} variant="secondary" className="text-xs font-mono" data-testid={`badge-skill-${tag}`}>
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
