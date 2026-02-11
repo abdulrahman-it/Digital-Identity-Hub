@@ -1,6 +1,6 @@
 # Overview
 
-This is a personal portfolio website for Abdulrahman Al-Asbahi (عبد الرحمن الأصبحي), a Full-Stack Developer based in Yemen. The site is a bilingual (Arabic-primary, RTL layout) single-page application showcasing an about section, skills, projects, and a contact form. It's built as a full-stack TypeScript application with a React frontend and Express backend, backed by PostgreSQL.
+This is a personal portfolio website for Abdulrahman Al-Asbahi (عبد الرحمن الأصبحي), a Front-End Developer & UI Designer based in Yemen. The site is a bilingual (Arabic-primary, RTL layout) single-page application with a high-end minimal aesthetic showcasing an about section, services, projects, and a contact form with WhatsApp integration. Built as a full-stack TypeScript application with a React frontend and Express backend, backed by PostgreSQL.
 
 # User Preferences
 
@@ -46,7 +46,10 @@ Preferred communication style: Simple, everyday language.
 ## Key Design Decisions
 - **Shared schema**: Zod validation schemas are defined once in `shared/schema.ts` and used by both frontend forms and backend API validation, ensuring type safety end-to-end
 - **No authentication**: This is a public portfolio site with no auth system
-- **Single-page design**: The Home page renders all sections (Navbar, Hero, About, Skills, Projects, Contact, Footer) as a scrollable single page with smooth-scroll navigation
+- **Single-page design**: The Home page renders all sections (Navbar, Hero, About, Services, Projects, Contact, Footer) as a scrollable single page with smooth-scroll navigation
+- **High-end minimal aesthetic**: Clean premium typography, generous whitespace, refined micro-interactions using Framer Motion fadeUp animations with cubic-bezier easing
+- **WhatsApp integration**: Contact form submits via WhatsApp (wa.me/967776721262) instead of database storage
+- **Services section**: Three services — Creative Design, Responsive Development, Performance Optimization — displayed in numbered list with horizontal dividers
 
 # External Dependencies
 
