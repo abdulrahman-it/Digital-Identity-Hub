@@ -1,15 +1,13 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, MessageCircle, Send, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactMessageSchema, type InsertContactMessage } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import {
   Form,
@@ -19,6 +17,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+
+const whatsappFormSchema = z.object({
+  name: z.string().min(2, "يرجى إدخال اسمك"),
+  message: z.string().min(5, "يرجى كتابة رسالتك"),
+});
+
+type WhatsappFormData = z.infer<typeof whatsappFormSchema>;
 
 const contactInfo = [
   {
@@ -41,47 +46,30 @@ const contactInfo = [
   },
 ];
 
+const WHATSAPP_NUMBER = "967776721262";
+
 export default function ContactSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
-  const [submitted, setSubmitted] = useState(false);
 
-  const form = useForm<InsertContactMessage>({
-    resolver: zodResolver(insertContactMessageSchema),
+  const form = useForm<WhatsappFormData>({
+    resolver: zodResolver(whatsappFormSchema),
     defaultValues: {
       name: "",
-      email: "",
-      subject: "",
       message: "",
     },
   });
 
-  const mutation = useMutation({
-    mutationFn: async (data: InsertContactMessage) => {
-      const res = await apiRequest("POST", "/api/contact", data);
-      return res.json();
-    },
-    onSuccess: () => {
-      setSubmitted(true);
-      form.reset();
-      toast({
-        title: "تم الإرسال بنجاح",
-        description: "شكراً لتواصلك، سأرد عليك في أقرب وقت.",
-      });
-      setTimeout(() => setSubmitted(false), 4000);
-    },
-    onError: () => {
-      toast({
-        title: "حدث خطأ",
-        description: "يرجى المحاولة مرة أخرى.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const onSubmit = (data: InsertContactMessage) => {
-    mutation.mutate(data);
+  const onSubmit = (data: WhatsappFormData) => {
+    const text = `مرحباً، أنا ${data.name}.\n\n${data.message}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    form.reset();
+    toast({
+      title: "تم فتح واتساب",
+      description: "سيتم فتح محادثة واتساب مباشرة مع رسالتك.",
+    });
   };
 
   return (
@@ -153,74 +141,22 @@ export default function ContactSection() {
             className="lg:col-span-3"
           >
             <Card className="p-6 sm:p-8 glass" data-testid="card-contact-form">
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center py-12 text-center"
-                >
-                  <CheckCircle2 className="w-16 h-16 text-green-500 mb-4" />
-                  <h3 className="text-xl font-bold mb-2">تم الإرسال بنجاح</h3>
-                  <p className="text-muted-foreground">
-                    شكراً لتواصلك معي، سأعود إليك قريباً
-                  </p>
-                </motion.div>
-              ) : (
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>الاسم</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="اسمك الكامل"
-                                {...field}
-                                data-testid="input-name"
-                              />
-                            </FormControl>
-                            <FormMessage data-testid="error-name" />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>البريد الإلكتروني</FormLabel>
-                            <FormControl>
-                              <Input
-                                type="email"
-                                placeholder="example@email.com"
-                                dir="ltr"
-                                {...field}
-                                data-testid="input-email"
-                              />
-                            </FormControl>
-                            <FormMessage data-testid="error-email" />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-
                     <FormField
                       control={form.control}
-                      name="subject"
+                      name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>الموضوع</FormLabel>
+                          <FormLabel>الاسم</FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="موضوع الرسالة"
+                              placeholder="اسمك الكامل"
                               {...field}
-                              data-testid="input-subject"
+                              data-testid="input-name"
                             />
                           </FormControl>
-                          <FormMessage data-testid="error-subject" />
+                          <FormMessage data-testid="error-name" />
                         </FormItem>
                       )}
                     />
@@ -247,24 +183,15 @@ export default function ContactSection() {
                     <Button
                       type="submit"
                       className="w-full"
-                      disabled={mutation.isPending}
                       data-testid="button-submit-contact"
                     >
-                      {mutation.isPending ? (
-                        <span className="flex items-center gap-2">
-                          <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                          جاري الإرسال...
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-2">
-                          <Send className="w-4 h-4" />
-                          إرسال الرسالة
-                        </span>
-                      )}
+                      <span className="flex items-center gap-2">
+                        <MessageCircle className="w-4 h-4" />
+                        إرسال عبر واتساب
+                      </span>
                     </Button>
                   </form>
                 </Form>
-              )}
             </Card>
           </motion.div>
         </div>
