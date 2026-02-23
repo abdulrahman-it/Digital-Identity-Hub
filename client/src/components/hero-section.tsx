@@ -53,11 +53,11 @@ function useTypingAnimation(phrases: string[]) {
 }
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, delay, ease: [0.25, 0.1, 0.25, 1] },
+    transition: { duration: 0.9, delay, ease: [0.25, 0.1, 0.25, 1] },
   }),
 };
 
@@ -71,31 +71,40 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
+      <div className="absolute inset-0 dot-grid" />
+
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-primary/[0.03] rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] bg-chart-2/[0.03] rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-chart-2/[0.02] rounded-full blur-[130px]" />
       </div>
 
+      <div className="absolute top-[15%] right-[10%] w-px h-24 bg-gradient-to-b from-transparent via-border/30 to-transparent hidden lg:block" />
+      <div className="absolute bottom-[20%] left-[8%] w-16 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent hidden lg:block" />
+
       <div className="relative z-10 max-w-3xl mx-auto px-6 sm:px-8 text-center">
-        <motion.p
-          custom={0.2}
+        <motion.div
+          custom={0.1}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8 font-mono"
-          data-testid="badge-status"
+          className="mb-10"
         >
-          Front-End Developer & UI Designer
-        </motion.p>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border/30 bg-card/20 backdrop-blur-sm">
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500/80" />
+            <span className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground font-mono" data-testid="badge-status">
+              Front-End Developer & UI Designer
+            </span>
+          </div>
+        </motion.div>
 
         <motion.h1
-          custom={0.4}
+          custom={0.3}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold mb-8 leading-[1.1] tracking-tight"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 leading-[1.05] tracking-tight"
           data-testid="text-hero-title"
         >
           <span className="text-foreground">مرحباً، أنا</span>
@@ -104,40 +113,47 @@ export default function HeroSection() {
         </motion.h1>
 
         <motion.div
-          custom={0.55}
+          custom={0.5}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mb-8"
+          className="mb-10"
         >
           <div
-            className="inline-flex items-center gap-3 px-5 py-3 rounded-md border border-border/40 bg-card/30 backdrop-blur-sm"
-            dir="ltr"
+            className="terminal-window inline-flex flex-col rounded-lg overflow-hidden max-w-md mx-auto"
             data-testid="text-code-snippet"
           >
-            <span className="text-[#00ff88]/50 select-none font-mono text-sm" aria-hidden="true">
-              &gt;
-            </span>
-            <span
-              className="font-mono text-sm tracking-wide min-h-[1.5rem]"
-              style={{ color: "#00ff88" }}
-            >
-              {typedText}
-            </span>
-            <span
-              className="inline-block w-[2px] h-5 animate-cursor-blink"
-              style={{ backgroundColor: "#00ff88" }}
-              aria-hidden="true"
-            />
+            <div className="flex items-center gap-1.5 px-4 py-2 border-b border-white/[0.04]">
+              <div className="terminal-dot bg-red-500/50" />
+              <div className="terminal-dot bg-yellow-500/50" />
+              <div className="terminal-dot bg-green-500/50" />
+              <span className="text-[10px] font-mono text-muted-foreground/30 mr-3">terminal</span>
+            </div>
+            <div className="flex items-center gap-3 px-5 py-3.5" dir="ltr">
+              <span className="text-[#00ff88]/40 select-none font-mono text-sm" aria-hidden="true">
+                &gt;
+              </span>
+              <span
+                className="font-mono text-sm tracking-wide min-h-[1.5rem]"
+                style={{ color: "#00ff88" }}
+              >
+                {typedText}
+              </span>
+              <span
+                className="inline-block w-[2px] h-5 animate-cursor-blink"
+                style={{ backgroundColor: "#00ff88" }}
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </motion.div>
 
         <motion.p
-          custom={0.7}
+          custom={0.65}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-base sm:text-lg text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed"
+          className="text-base sm:text-lg text-muted-foreground max-w-md mx-auto mb-12 leading-relaxed"
           data-testid="text-hero-subtitle"
         >
           مصمم ومطور واجهات واعد، أبحث عن تحويل
@@ -146,69 +162,68 @@ export default function HeroSection() {
         </motion.p>
 
         <motion.div
-          custom={0.9}
+          custom={0.8}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20"
         >
           <Button
+            size="lg"
             onClick={() => scrollToSection("projects")}
             data-testid="button-view-projects"
+            className="min-w-[160px]"
           >
             استعراض أعمالي
           </Button>
-          <Button variant="outline" onClick={() => scrollToSection("contact")} data-testid="button-contact-hero">
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => scrollToSection("contact")}
+            data-testid="button-contact-hero"
+            className="min-w-[160px]"
+          >
             تواصل معي
           </Button>
         </motion.div>
 
         <motion.div
-          custom={1.1}
+          custom={1.0}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="flex items-center justify-center gap-6"
+          className="flex items-center justify-center gap-1"
         >
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground/60 transition-colors duration-300 hover-elevate p-2 rounded-md"
-            data-testid="link-github"
-          >
-            <Github className="w-[18px] h-[18px]" />
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground/60 transition-colors duration-300 hover-elevate p-2 rounded-md"
-            data-testid="link-linkedin"
-          >
-            <Linkedin className="w-[18px] h-[18px]" />
-          </a>
-          <a
-            href="mailto:abdurhmanweb@gmail.com"
-            className="text-muted-foreground/60 transition-colors duration-300 hover-elevate p-2 rounded-md"
-            data-testid="link-email"
-          >
-            <Mail className="w-[18px] h-[18px]" />
-          </a>
+          {[
+            { icon: Github, href: "https://github.com", label: "github", testId: "link-github" },
+            { icon: Linkedin, href: "https://linkedin.com", label: "linkedin", testId: "link-linkedin" },
+            { icon: Mail, href: "mailto:abdurhmanweb@gmail.com", label: "email", testId: "link-email" },
+          ].map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+              className="text-muted-foreground/40 p-3 rounded-md hover-elevate"
+              data-testid={social.testId}
+            >
+              <social.icon className="w-[18px] h-[18px]" />
+            </a>
+          ))}
         </motion.div>
       </div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
+        transition={{ duration: 1, delay: 1.8 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ArrowDown className="w-4 h-4 text-muted-foreground/40" />
+          <ArrowDown className="w-4 h-4 text-muted-foreground/30" />
         </motion.div>
       </motion.div>
     </section>

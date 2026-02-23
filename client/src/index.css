@@ -214,11 +214,96 @@
 }
 
 .glass-navbar {
-  background: rgba(5, 5, 16, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-color: rgba(120, 160, 255, 0.08);
+  background: rgba(5, 5, 16, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: rgba(120, 160, 255, 0.06);
 }
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--border) / 0.5), transparent);
+}
+
+.terminal-window {
+  background: rgba(10, 10, 25, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 160, 255, 0.08);
+}
+
+.terminal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.skill-card-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(120, 160, 255, 0.12), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.form-input-pro {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input-pro:focus {
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.08);
+}
+
+.nav-link-indicator {
+  position: relative;
+}
+
+.nav-link-indicator::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  right: 50%;
+  height: 1px;
+  background: hsl(var(--foreground));
+  transition: left 0.3s ease, right 0.3s ease;
+}
+
+.nav-link-indicator.active::after {
+  left: 25%;
+  right: 25%;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 { animation: fade-in-up 0.6s 0.1s ease both; }
+.stagger-2 { animation: fade-in-up 0.6s 0.2s ease both; }
+.stagger-3 { animation: fade-in-up 0.6s 0.3s ease both; }
 
 /**
  * Using the elevate system.

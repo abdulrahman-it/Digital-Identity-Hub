@@ -1,40 +1,59 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 
 export default function Footer() {
-  return (
-    <footer className="py-12 border-t border-border/20" data-testid="footer">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <p className="text-xs text-muted-foreground/50 tracking-wide">
-            {new Date().getFullYear()} &mdash; عبد الرحمن الأصبحي
-          </p>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-          <div className="flex items-center gap-5">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground/40 transition-colors duration-300 hover-elevate p-1.5 rounded-md"
-              data-testid="link-footer-github"
+  return (
+    <footer className="py-12 border-t border-border/10" data-testid="footer">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
+            <button
+              onClick={scrollToTop}
+              className="text-foreground group flex items-center gap-0.5"
+              data-testid="link-footer-logo"
             >
-              <Github className="w-4 h-4" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground/40 transition-colors duration-300 hover-elevate p-1.5 rounded-md"
-              data-testid="link-footer-linkedin"
+              <span className="text-sm font-bold tracking-tight">عبد الرحمن</span>
+              <span className="text-primary text-lg leading-none">.</span>
+            </button>
+
+            <p className="text-[11px] text-muted-foreground/30 tracking-wide font-mono">
+              {new Date().getFullYear()} &copy; جميع الحقوق محفوظة
+            </p>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-1">
+              {[
+                { icon: Github, href: "https://github.com", testId: "link-footer-github" },
+                { icon: Linkedin, href: "https://linkedin.com", testId: "link-footer-linkedin" },
+                { icon: Mail, href: "mailto:abdurhmanweb@gmail.com", testId: "link-footer-email" },
+              ].map((social) => (
+                <a
+                  key={social.testId}
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="text-muted-foreground/30 p-2.5 rounded-md hover-elevate"
+                  data-testid={social.testId}
+                >
+                  <social.icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+
+            <div className="w-px h-4 bg-border/15" />
+
+            <button
+              onClick={scrollToTop}
+              className="text-muted-foreground/30 p-2 rounded-md hover-elevate"
+              data-testid="button-back-to-top"
+              aria-label="العودة للأعلى"
             >
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <a
-              href="mailto:abdurhmanweb@gmail.com"
-              className="text-muted-foreground/40 transition-colors duration-300 hover-elevate p-1.5 rounded-md"
-              data-testid="link-footer-email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
+              <ArrowUp className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

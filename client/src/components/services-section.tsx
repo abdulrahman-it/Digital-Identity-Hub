@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Palette, Monitor, Zap } from "lucide-react";
+import { Palette, Monitor, Zap, ArrowUpLeft } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -45,71 +45,91 @@ export default function ServicesSection() {
   return (
     <section id="services" className="py-28 sm:py-36 relative" ref={ref}>
       <div className="max-w-4xl mx-auto px-6 sm:px-8">
-        <motion.div
-          custom={0}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={fadeUp}
-          className="mb-6"
-        >
-          <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground font-mono" data-testid="text-services-label">
-            الخدمات
-          </p>
-        </motion.div>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-16">
+          <div>
+            <motion.div
+              custom={0}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              variants={fadeUp}
+              className="mb-6"
+            >
+              <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground font-mono" data-testid="text-services-label">
+                الخدمات
+              </p>
+            </motion.div>
 
-        <motion.h2
-          custom={0.1}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={fadeUp}
-          className="text-2xl sm:text-3xl font-bold mb-16 leading-tight tracking-tight"
-          data-testid="text-services-title"
-        >
-          ما أقدمه
-          <br />
-          <span className="text-muted-foreground font-normal">بدقة واحترافية.</span>
-        </motion.h2>
+            <motion.h2
+              custom={0.1}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              variants={fadeUp}
+              className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight"
+              data-testid="text-services-title"
+            >
+              ما أقدمه
+              <br />
+              <span className="text-muted-foreground font-normal">بدقة واحترافية.</span>
+            </motion.h2>
+          </div>
+
+          <motion.div
+            custom={0.15}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            variants={fadeUp}
+          >
+            <p className="text-sm text-muted-foreground/60 max-w-xs leading-relaxed">
+              خدمات متخصصة في تطوير الواجهات الأمامية وتصميم تجارب المستخدم
+            </p>
+          </motion.div>
+        </div>
 
         <div className="space-y-0">
           {services.map((service, index) => (
             <motion.div
               key={service.number}
-              custom={0.15 + index * 0.1}
+              custom={0.2 + index * 0.1}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               variants={fadeUp}
             >
               <div
-                className="group py-8 sm:py-10 border-t border-border/40 hover-elevate rounded-md"
+                className="group py-8 sm:py-10 border-t border-border/30 hover-elevate rounded-md cursor-default"
                 data-testid={`card-service-${index}`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start gap-6">
-                  <div className="flex items-center gap-4 sm:w-64 flex-shrink-0">
-                    <span className="text-xs font-mono text-muted-foreground/50">
+                  <div className="flex items-center gap-4 sm:w-72 flex-shrink-0">
+                    <span className="text-2xl font-bold text-border/40 font-mono leading-none">
                       {service.number}
                     </span>
-                    <service.icon className="w-5 h-5 text-primary/70" />
-                    <div>
-                      <div className="text-[11px] font-mono tracking-wider text-muted-foreground/60 uppercase mb-0.5">
-                        {service.title}
+                    <div className="flex items-center gap-3">
+                      <service.icon className="w-5 h-5 text-primary/60" />
+                      <div>
+                        <div className="text-[10px] font-mono tracking-[0.15em] text-muted-foreground/40 uppercase mb-0.5">
+                          {service.title}
+                        </div>
+                        <h3 className="text-base font-semibold">{service.titleAr}</h3>
                       </div>
-                      <h3 className="text-base font-semibold">{service.titleAr}</h3>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-[1.8] flex-1">
-                    {service.description}
-                  </p>
+                  <div className="flex-1 flex items-start gap-4">
+                    <p className="text-sm text-muted-foreground leading-[1.9] flex-1">
+                      {service.description}
+                    </p>
+                    <ArrowUpLeft className="w-4 h-4 text-border/40 group-hover:text-primary/40 transition-colors duration-300 flex-shrink-0 mt-1 hidden sm:block" />
+                  </div>
                 </div>
               </div>
             </motion.div>
           ))}
           <motion.div
-            custom={0.5}
+            custom={0.55}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             variants={fadeUp}
           >
-            <div className="border-t border-border/40" />
+            <div className="border-t border-border/30" />
           </motion.div>
         </div>
       </div>
